@@ -1,9 +1,9 @@
 {
-  "date": "2026.12.05",
-  "sent_at": "2026-12-05T08:54:52+08:00",
-  "github_run_id": "47456071137",
-  "source_commit": "8fa38bb4b124767d46fb8abcc880d55c3bfcee36",
-  "payload_sha256": "e6ac2edfa2411adec2b6a2724473c19efd08fd603b0991121ef3f048acd3ab22",
-  "item_count": 4,
+  "date": "2026.12.06",
+  "sent_at": "2026-12-06T08:47:14+08:00",
+  "github_run_id": "47589016985",
+  "source_commit": "38b9eae1dfc740e668c0a5e948223ae24ba2b395",
+  "payload_sha256": "da4135833440620bdedab45a7c94614f98ecf6ebd685bef375e480110acfae21",
+  "item_count": 2,
   "sent": true
 }
