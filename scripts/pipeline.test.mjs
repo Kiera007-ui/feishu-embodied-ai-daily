@@ -6,7 +6,7 @@ import path from "node:path";
 import { targetWindow, shiftDate } from "./window.mjs";
 import { parseIssue, loadHistory } from "./history.mjs";
 import { extractJson } from "./llm.mjs";
-import { groupFor36krAuthor, preferOwnSite, latepostTime, jiqizhixinTime } from "./collect.mjs";
+import { groupFor36krAuthor, preferOwnSite, latepostTime, jiqizhixinTime, pedailyItems } from "./collect.mjs";
 
 test("window is the 36 hours before 08:30 Beijing", () => {
   const { start, end } = targetWindow("2026.10.13");
@@ -53,4 +53,11 @@ test("model JSON is found behind progress notes or code fences", () => {
   assert.deepEqual(extractJson({ output: [msg("我先核对。"), msg('{"a":1}')] }), { a: 1 });
   assert.deepEqual(extractJson({ output: [msg("```json\n{\"a\":2}\n```")] }), { a: 2 });
   assert.throws(() => extractJson({ output: [msg("没有 JSON")] }), /no valid JSON/);
+});
+
+test("投资界 cards are read in both the old and the December 2026 layout", () => {
+  const card = date => `<h3><a href="https://news.pedaily.cn/202612/573204.shtml" target="_blank">海外大厂抢着买中国机器人</a></h3>\n${date}`;
+  const expected = [{ source: "投资界", group: "投资界", title: "海外大厂抢着买中国机器人", url: "https://news.pedaily.cn/202612/573204.shtml", published_at: "2026-12-14T16:59:00+08:00" }];
+  assert.deepEqual(pedailyItems(card('<span class="date">2026-12-14 16:59</span>')), expected);
+  assert.deepEqual(pedailyItems(card('<div class="date"><i class="iconfont icon-clock"></i> 2026-12-14 16:59</div>')), expected);
 });

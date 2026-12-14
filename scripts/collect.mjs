@@ -43,7 +43,8 @@ const KR36_STREAMS = [
 ];
 
 const RSS_SOURCES = [
-  { name: "量子位", url: "https://www.qbitai.com/feed" },
+  // 量子位's feed holds only 10 posts, less than one busy day.
+  { name: "量子位", url: "https://www.qbitai.com/feed", pages: 5 },
   { name: "AI前线/InfoQ", url: "https://www.infoq.cn/feed" },
   { name: "极客公园", url: "https://www.geekpark.net/rss" },
 ];
@@ -103,9 +104,12 @@ function rssItems(xml, name) {
   });
 }
 
-function pedailyItems(html) {
+// Each 投资界 card has the article link in an <h3> and the time in a "date"
+// element; the date element was a <span> before December 2026 and a <div> with
+// a clock icon after.
+export function pedailyItems(html) {
   const out = [];
-  const re = /<h3><a href="(https:\/\/news\.pedaily\.cn\/\d+\/\d+\.shtml)"[^>]*>([^<]+)<\/a><\/h3>[\s\S]{0,900}?<span class="date">(\d{4}-\d{2}-\d{2} \d{2}:\d{2})<\/span>/g;
+  const re = /<h3><a href="(https:\/\/news\.pedaily\.cn\/\d+\/\d+\.shtml)"[^>]*>([^<]+)<\/a><\/h3>[\s\S]{0,900}?<(?:span|div) class="date">(?:\s*<i[^>]*><\/i>)?\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s*<\/(?:span|div)>/g;
   let m;
   while ((m = re.exec(html))) {
     out.push({ source: "投资界", group: "投资界", title: decodeEntities(m[2]).trim(), url: m[1], published_at: `${m[3].replace(" ", "T")}:00+08:00` });
@@ -259,6 +263,14 @@ export async function collect(date) {
     const page = await fetchText(feed.url);
     if (!page.ok) { record(feed.name, "unreachable", 0, `HTTP ${page.status}`); continue; }
     const items = rssItems(page.body, feed.name);
+    // Read older feed pages until they reach the start of the collection window.
+    for (let pageNumber = 2; pageNumber <= (feed.pages || 1); pageNumber += 1) {
+      const times = items.map(x => Date.parse(x.published_at || "")).filter(Number.isFinite);
+      if (!times.length || Math.min(...times) < earliest) break;
+      const older = await fetchText(`${feed.url}?paged=${pageNumber}`);
+      if (!older.ok) break;
+      items.push(...rssItems(older.body, feed.name));
+    }
     all.push(...items);
     record(feed.name, "listed", items.length);
   }

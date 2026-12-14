@@ -7,3 +7,4 @@ dry run 2026-10-08 19:30 after adding title/summary length repair
 dry run 2026-10-08 19:45 after date-only rule; live sending enabled from the next scheduled run
 dry run 2026-10-08 19:55 after retrying gateway upstream errors
 dry run 2026-10-09 after article-body and coverage audit changes
+dry run 2026-12-14 after fixing 投资界 list parsing, 36Kr article reading and sweep link handoff

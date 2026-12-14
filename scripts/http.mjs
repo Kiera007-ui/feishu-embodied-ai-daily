@@ -54,9 +54,14 @@ export function pageTitle(html) {
 // read the same article from the site's own data endpoint so quotes and dates
 // can still be checked against the publisher's text.
 const JIQIZHIXIN_ARTICLE = /^https?:\/\/(?:www\.)?jiqizhixin\.com\/articles\/([\w-]+)/i;
+// www.36kr.com answers scripts with a Volcano Engine bot-check page. 36Kr's
+// European edition serves the same article, author and time as plain HTML.
+const KR36_ARTICLE = /^https?:\/\/(?:www\.|m\.)?36kr\.com\/p\/(\d+)/i;
 
 export async function readPage(url) {
   if (!isAllowedSourceUrl(url)) return { ok: false, status: 0, body: "", url, error: "发布渠道不在允许名单内" };
+  const kr36 = KR36_ARTICLE.exec(String(url));
+  if (kr36) return fetchText(`https://eu.36kr.com/zh/p/${kr36[1]}`);
   const jqzx = JIQIZHIXIN_ARTICLE.exec(String(url));
   if (jqzx) {
     const api = await fetchText(`https://www.jiqizhixin.com/api/article_library/articles/${jqzx[1]}.json`);
