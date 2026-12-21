@@ -1,0 +1,8 @@
+具身智能每日推｜2026.12.21
+
+1. 【模型】优必选发布Thinker-RSI，Walker C1真机成功率升至44%
+量子位获授权转载优必选材料，称 Thinker-RSI 将世界模型预测、多模态记忆和 Harness/Policy 双环递归自我改进接入人形机器人全身控制。仿真中 RoboDojo、RoboColiseum、DexJoCo 成功率均提升超15%；Walker C1 抓放成功率由6%升至44%，Cruzr S2 20次导航与放置测试成功17次。
+来源：量子位
+https://www.qbitai.com/2026/12/518015.html
+
+本期合格内容不足 3 条，未用旧闻或弱相关内容补足。
